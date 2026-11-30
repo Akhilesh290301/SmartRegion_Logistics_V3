@@ -22,13 +22,13 @@ def encode_id(identifier: str) -> str:
 
 
 def get_shells():
-    r = BASYX_SESSION.get(f"{BASYX_URL}/shells", timeout=10)
+    r = BASYX_SESSION.get(f"{BASYX_URL}/shells", timeout=(10, 180))
     r.raise_for_status()
     return r.json().get("result", [])
 
 
 def get_submodels():
-    r = BASYX_SESSION.get(f"{BASYX_URL}/submodels", timeout=10)
+    r = BASYX_SESSION.get(f"{BASYX_URL}/submodels", timeout=(10, 180))
     r.raise_for_status()
     return r.json().get("result", [])
 
@@ -38,7 +38,7 @@ def get_submodel(submodel_id: str):
 
     r = BASYX_SESSION.get(
         f"{BASYX_URL}/submodels/{encoded}",
-        timeout=10
+        timeout=(10, 180)
     )
 
     r.raise_for_status()
@@ -51,7 +51,7 @@ def update_submodel(submodel: dict):
     r = BASYX_SESSION.put(
         f"{BASYX_URL}/submodels/{encoded}",
         json=submodel,
-        timeout=10
+        timeout=(10, 180)
     )
 
     r.raise_for_status()
