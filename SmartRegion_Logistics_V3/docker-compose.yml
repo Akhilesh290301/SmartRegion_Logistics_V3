@@ -1,0 +1,53 @@
+services:
+
+  mongo-v3:
+    image: mongo:7.0
+    container_name: smartregion-v3-mongodb
+    volumes:
+      - smartregion-v3-mongo-data:/data/db
+    restart: unless-stopped
+    networks:
+      - smartregion-v3-network
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  aas-environment-v3:
+    image: eclipsebasyx/aas-environment:2.0.0-SNAPSHOT
+    container_name: smartregion-v3-aas-environment
+    ports:
+      - "127.0.0.1:8181:8081"
+    volumes:
+      - ./basyx/application.properties:/application/application.properties
+    depends_on:
+      mongo-v3:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - smartregion-v3-network
+
+  aas-web-ui-v3:
+    image: eclipsebasyx/aas-gui:latest
+    container_name: smartregion-v3-aas-web-ui
+    ports:
+      - "127.0.0.1:3100:3000"
+    environment:
+      AAS_REGISTRY_PATH: "http://localhost:8181"
+      SUBMODEL_REGISTRY_PATH: "http://localhost:8181"
+      AAS_REPO_PATH: "http://localhost:8181/shells"
+      SUBMODEL_REPO_PATH: "http://localhost:8181/submodels"
+    depends_on:
+      - aas-environment-v3
+    restart: unless-stopped
+    networks:
+      - smartregion-v3-network
+
+networks:
+  smartregion-v3-network:
+    name: smartregion-v3-network
+
+volumes:
+  smartregion-v3-mongo-data:
+    name: smartregion-v3-mongo-data

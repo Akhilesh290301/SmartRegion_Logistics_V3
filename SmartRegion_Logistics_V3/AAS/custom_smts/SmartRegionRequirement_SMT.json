@@ -1,0 +1,227 @@
+{
+  "modelType": "Submodel",
+  "id": "urn:smartregion:submodel:template:smartregionrequirement",
+  "idShort": "SmartRegionRequirement",
+  "submodelElements": [
+    {
+      "modelType": "Property",
+      "idShort": "RequirementID",
+      "valueType": "xs:string",
+      "value": "",
+      "semanticId": {
+        "type": "ExternalReference",
+        "keys": [
+          {
+            "type": "GlobalReference",
+            "value": "https://smartregion-sachsen-anhalt.de/semantic/RequirementID"
+          }
+        ]
+      }
+    },
+    {
+      "modelType": "Property",
+      "idShort": "RequestingCompanyID",
+      "valueType": "xs:string",
+      "value": "",
+      "semanticId": {
+        "type": "ExternalReference",
+        "keys": [
+          {
+            "type": "GlobalReference",
+            "value": "https://smartregion-sachsen-anhalt.de/semantic/RequestingCompanyID"
+          }
+        ]
+      }
+    },
+    {
+      "modelType": "Property",
+      "idShort": "RequiredResourceType",
+      "valueType": "xs:string",
+      "value": "",
+      "semanticId": {
+        "type": "ExternalReference",
+        "keys": [
+          {
+            "type": "GlobalReference",
+            "value": "https://smartregion-sachsen-anhalt.de/semantic/RequiredResourceType"
+          }
+        ]
+      }
+    },
+    {
+      "modelType": "Property",
+      "idShort": "Origin",
+      "valueType": "xs:string",
+      "value": "",
+      "semanticId": {
+        "type": "ExternalReference",
+        "keys": [
+          {
+            "type": "GlobalReference",
+            "value": "https://smartregion-sachsen-anhalt.de/semantic/Origin"
+          }
+        ]
+      }
+    },
+    {
+      "modelType": "Property",
+      "idShort": "Destination",
+      "valueType": "xs:string",
+      "value": "",
+      "semanticId": {
+        "type": "ExternalReference",
+        "keys": [
+          {
+            "type": "GlobalReference",
+            "value": "https://smartregion-sachsen-anhalt.de/semantic/Destination"
+          }
+        ]
+      }
+    },
+    {
+      "modelType": "Property",
+      "idShort": "RequiredCapacity",
+      "valueType": "xs:double",
+      "value": "",
+      "semanticId": {
+        "type": "ExternalReference",
+        "keys": [
+          {
+            "type": "GlobalReference",
+            "value": "https://smartregion-sachsen-anhalt.de/semantic/RequiredCapacity"
+          }
+        ]
+      }
+    },
+    {
+      "modelType": "Property",
+      "idShort": "CapacityUnit",
+      "valueType": "xs:string",
+      "value": "",
+      "semanticId": {
+        "type": "ExternalReference",
+        "keys": [
+          {
+            "type": "GlobalReference",
+            "value": "https://smartregion-sachsen-anhalt.de/semantic/CapacityUnit"
+          }
+        ]
+      }
+    },
+    {
+      "modelType": "Property",
+      "idShort": "RequiredEmissionClass",
+      "valueType": "xs:string",
+      "value": "",
+      "semanticId": {
+        "type": "ExternalReference",
+        "keys": [
+          {
+            "type": "GlobalReference",
+            "value": "https://smartregion-sachsen-anhalt.de/semantic/RequiredEmissionClass"
+          }
+        ]
+      }
+    },
+    {
+      "modelType": "Property",
+      "idShort": "TemperatureControlled",
+      "valueType": "xs:boolean",
+      "value": "",
+      "semanticId": {
+        "type": "ExternalReference",
+        "keys": [
+          {
+            "type": "GlobalReference",
+            "value": "https://smartregion-sachsen-anhalt.de/semantic/TemperatureControlled"
+          }
+        ]
+      }
+    },
+    {
+      "modelType": "Property",
+      "idShort": "RequiredFrom",
+      "valueType": "xs:dateTime",
+      "value": "",
+      "semanticId": {
+        "type": "ExternalReference",
+        "keys": [
+          {
+            "type": "GlobalReference",
+            "value": "https://smartregion-sachsen-anhalt.de/semantic/RequiredFrom"
+          }
+        ]
+      }
+    },
+    {
+      "modelType": "Property",
+      "idShort": "RequiredUntil",
+      "valueType": "xs:dateTime",
+      "value": "",
+      "semanticId": {
+        "type": "ExternalReference",
+        "keys": [
+          {
+            "type": "GlobalReference",
+            "value": "https://smartregion-sachsen-anhalt.de/semantic/RequiredUntil"
+          }
+        ]
+      }
+    },
+    {
+      "modelType": "Property",
+      "idShort": "RouteDistanceKm",
+      "valueType": "xs:double",
+      "value": "",
+      "semanticId": {
+        "type": "ExternalReference",
+        "keys": [
+          {
+            "type": "GlobalReference",
+            "value": "https://smartregion-sachsen-anhalt.de/semantic/RouteDistanceKm"
+          }
+        ]
+      }
+    },
+    {
+      "modelType": "Property",
+      "idShort": "RequirementStatus",
+      "valueType": "xs:string",
+      "value": "",
+      "semanticId": {
+        "type": "ExternalReference",
+        "keys": [
+          {
+            "type": "GlobalReference",
+            "value": "https://smartregion-sachsen-anhalt.de/semantic/RequirementStatus"
+          }
+        ]
+      }
+    },
+    {
+      "modelType": "Property",
+      "idShort": "LastUpdated",
+      "valueType": "xs:dateTime",
+      "value": "",
+      "semanticId": {
+        "type": "ExternalReference",
+        "keys": [
+          {
+            "type": "GlobalReference",
+            "value": "https://smartregion-sachsen-anhalt.de/semantic/LastUpdated"
+          }
+        ]
+      }
+    }
+  ],
+  "semanticId": {
+    "type": "ExternalReference",
+    "keys": [
+      {
+        "type": "GlobalReference",
+        "value": "https://smartregion-sachsen-anhalt.de/semantic/SmartRegionRequirement"
+      }
+    ]
+  },
+  "kind": "Template"
+}

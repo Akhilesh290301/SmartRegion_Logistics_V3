@@ -1,0 +1,47 @@
+{
+  "modelType": "Submodel",
+  "id": "urn:smartregion:submodel:template:smartregionprovidedcapabilities",
+  "idShort": "SmartRegionProvidedCapabilities",
+  "submodelElements": [
+    {
+      "modelType": "Property",
+      "idShort": "CapabilityType",
+      "valueType": "xs:string",
+      "value": "",
+      "semanticId": {
+        "type": "ExternalReference",
+        "keys": [
+          {
+            "type": "GlobalReference",
+            "value": "https://smartregion-sachsen-anhalt.de/semantic/CapabilityType"
+          }
+        ]
+      }
+    },
+    {
+      "modelType": "Property",
+      "idShort": "CapabilityStatus",
+      "valueType": "xs:string",
+      "value": "",
+      "semanticId": {
+        "type": "ExternalReference",
+        "keys": [
+          {
+            "type": "GlobalReference",
+            "value": "https://smartregion-sachsen-anhalt.de/semantic/CapabilityStatus"
+          }
+        ]
+      }
+    }
+  ],
+  "semanticId": {
+    "type": "ExternalReference",
+    "keys": [
+      {
+        "type": "GlobalReference",
+        "value": "https://smartregion-sachsen-anhalt.de/semantic/SmartRegionProvidedCapabilities"
+      }
+    ]
+  },
+  "kind": "Template"
+}

@@ -1,0 +1,45 @@
+{
+  "companies": [
+    {
+      "id": "COMP-E01",
+      "name": "ElbeLogistik GmbH",
+      "resources": [
+        "Truck_1",
+        "Truck_2",
+        "Warehouse_E1"
+      ]
+    },
+    {
+      "id": "COMP-S01",
+      "name": "SaaleTrans GmbH",
+      "resources": [
+        "Truck_S1",
+        "Truck_S2"
+      ]
+    },
+    {
+      "id": "COMP-H01",
+      "name": "HarzWare Logistics GmbH",
+      "resources": [
+        "Warehouse_H1",
+        "Warehouse_H2",
+        "Forklift_H1"
+      ]
+    },
+    {
+      "id": "COMP-M01",
+      "name": "SmartParts Manufacturing GmbH",
+      "resources": [
+        "Truck_M1",
+        "Warehouse_M1"
+      ]
+    }
+  ],
+  "customSMTs": [
+    "SmartRegionCompanyProfile",
+    "SmartRegionProvidedCapabilities",
+    "SmartRegionResourceFleet",
+    "SmartRegionRequirement",
+    "SmartRegionMatchingResult"
+  ]
+}
