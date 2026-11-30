@@ -1,0 +1,40 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Logs / temporary
+*.log
+*.tmp
+
+# Environment
+.env
+.env.*
+
+# Development backups / checkpoints
+*_before_*.py
+*_backup*.py
+*_functional_complete.py
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Local configuration backups
+*.bak
+docker-compose.v1.reference.yml
+
+# Database dumps
+mongo_dump/
