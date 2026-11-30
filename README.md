@@ -1,11 +1,53 @@
-# SmartRegion Logistics V3
+# SmartRegion Logistics Partner Matching
 
-AAS-based logistics collaboration and resource matching prototype using Streamlit, Eclipse BaSyx and MongoDB.
+Bilingual Streamlit prototype connected directly to the Eclipse BaSyx AAS Environment.
 
-## Local setup
+## Run on macOS
 
-From the repository root, run `docker compose up -d`. The BaSyx API is exposed locally at `http://localhost:8181`. Create a Python virtual environment (the original environment used Python 3.14.8), install `requirements.txt`, and run `streamlit run app/streamlit_app.py`.
+Keep Docker Desktop and your BaSyx containers running.
 
-A fresh MongoDB repository is empty. The demonstration environment is in `AAS/repository_seed/SmartRegion_Repository_Seed.json`. Import its submodels before its shells using the BaSyx REST API. Do not import the earlier V1 models or re-seed a populated database. The supplied AASX files are original project artifacts and lack OPC origin/relationship entries required for direct BaSyx AASX upload; use the JSON seed until packaging is repaired. See `AAS/README.md` for model notes.
+```bash
+cd ~/Documents/SmartRegion_BaSyx
+docker compose ps
+```
 
-Set `BASYX_URL` to override the default local API URL. Cloud deployment configuration, authenticated write access, concurrency safeguards and migration of the live database are pending. The seed is demonstration data, not an export of the current live MongoDB database.
+Copy this project folder to your Mac, open it in PyCharm, then:
+
+```bash
+cd SmartRegion_Streamlit_App
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Open:
+
+`http://localhost:8501`
+
+Default BaSyx endpoint:
+
+`http://localhost:8081`
+
+Optional override:
+
+```bash
+export BASYX_BASE_URL=http://localhost:8081
+streamlit run app.py
+```
+
+## Matching
+
+Mandatory checks:
+- active service
+- capability
+- operational resource
+- capacity and unit
+- time-window availability
+- temperature range where required
+- service-distance limit when supplied
+- maximum price when supplied
+
+Compatible candidates are ranked using normalized user-selected weights for price, distance/service-range utilization and availability.
+
+The top-right DE toggle switches the UI, statuses, controlled vocabulary labels and explanations between English and German.
