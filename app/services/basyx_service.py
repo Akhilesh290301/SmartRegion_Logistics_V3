@@ -4,6 +4,16 @@ import requests
 
 BASYX_URL = os.getenv("BASYX_URL", "http://localhost:8181").rstrip("/")
 
+BASYX_SESSION = requests.Session()
+
+BASYX_API_KEY = os.getenv("BASYX_API_KEY", "")
+
+if BASYX_API_KEY:
+    BASYX_SESSION.headers.update({
+        "X-API-Key": BASYX_API_KEY
+    })
+
+
 
 def encode_id(identifier: str) -> str:
     return base64.urlsafe_b64encode(
@@ -12,13 +22,13 @@ def encode_id(identifier: str) -> str:
 
 
 def get_shells():
-    r = requests.get(f"{BASYX_URL}/shells", timeout=10)
+    r = BASYX_SESSION.get(f"{BASYX_URL}/shells", timeout=10)
     r.raise_for_status()
     return r.json().get("result", [])
 
 
 def get_submodels():
-    r = requests.get(f"{BASYX_URL}/submodels", timeout=10)
+    r = BASYX_SESSION.get(f"{BASYX_URL}/submodels", timeout=10)
     r.raise_for_status()
     return r.json().get("result", [])
 
@@ -26,7 +36,7 @@ def get_submodels():
 def get_submodel(submodel_id: str):
     encoded = encode_id(submodel_id)
 
-    r = requests.get(
+    r = BASYX_SESSION.get(
         f"{BASYX_URL}/submodels/{encoded}",
         timeout=10
     )
@@ -38,7 +48,7 @@ def get_submodel(submodel_id: str):
 def update_submodel(submodel: dict):
     encoded = encode_id(submodel["id"])
 
-    r = requests.put(
+    r = BASYX_SESSION.put(
         f"{BASYX_URL}/submodels/{encoded}",
         json=submodel,
         timeout=10
