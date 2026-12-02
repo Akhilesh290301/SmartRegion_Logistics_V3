@@ -35,7 +35,7 @@ def apply_professional_theme():
 
 .block-container {
     max-width: 1450px;
-    padding-top: 1.5rem;
+    padding-top: 4.5rem;
     padding-bottom: 4rem;
 }
 
@@ -324,6 +324,24 @@ div[data-testid="stAlert"] {
 
 footer {
     visibility: hidden;
+}
+
+
+/* Hide decorative selection markers */
+section[data-testid="stSidebar"]
+div[role="radiogroup"]
+label:has(input:checked)::after {
+    display: none !important;
+}
+
+section[data-testid="stSidebar"]
+label[data-baseweb="radio"] > div:first-child {
+    display: none !important;
+}
+
+/* Consistent readable header */
+header[data-testid="stHeader"] {
+    background: #f4f8fb !important;
 }
 
 </style>
