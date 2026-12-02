@@ -22,7 +22,6 @@ def geocode(place: str):
             "q": place,
             "format": "jsonv2",
             "limit": 1,
-            "countrycodes": "de",
         },
         headers=HEADERS,
         timeout=15,
