@@ -32,6 +32,13 @@ def get_json(url, params, service):
             timeout=30
         )
 
+        print(
+            f"[ROUTING] {service}: "
+            f"HTTP {response.status_code}, "
+            f"Content-Type: {response.headers.get('Content-Type')}",
+            flush=True
+        )
+
         response.raise_for_status()
 
     except requests.RequestException as exc:
