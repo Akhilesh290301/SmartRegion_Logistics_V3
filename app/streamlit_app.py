@@ -656,7 +656,12 @@ elif page == "Requirement":
                     )
                 )
 
-                st.exception(exc)
+                st.warning(
+                    tr(
+                        "Check the location or try again later.",
+                        LANG
+                    )
+                )
 
     route = st.session_state.get(
         "calculated_route"
